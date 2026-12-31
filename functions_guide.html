@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الشرح المبسط — Functions & Lambda (CET111)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .guide-hero {
+      background: linear-gradient(135deg, rgba(14,165,233,0.16), rgba(168,85,247,0.14));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .guide-hero h2 { font-size: 1.8rem; font-weight: 900; margin-bottom: 8px; }
+    .guide-hero p { color: var(--text-muted); max-width: 720px; margin: 0 auto 16px; }
+    .toc-pills { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .toc-pills a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .toc-pills a:hover { border-color: var(--accent); color: var(--accent); }
+
+    .guide-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .guide-section h3 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .analogy-box {
+      background: var(--accent-bg);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-right: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 0.96rem;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .mini-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .mini-card h4 { font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+    .mini-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; }
+    .code-mini {
+      background: var(--code-bg);
+      color: #e2e8f0;
+      border: 1px solid var(--code-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      white-space: pre;
+      margin: 8px 0;
+    }
+    .out-pill {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(34,197,94,0.35);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      direction: ltr;
+    }
+    .warn-box {
+      background: var(--red-bg);
+      border: 1px solid rgba(239,68,68,0.4);
+      border-right: 4px solid var(--red);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.93rem;
+    }
+
+    /* Interactive widgets */
+    .interactive-box {
+      background: var(--bg-elevated);
+      border: 1.5px dashed var(--accent);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 16px 0;
+    }
+    .interactive-box h4 { color: var(--accent); margin-bottom: 10px; font-weight: 800; }
+    .trace-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+      direction: ltr;
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+    }
+    .trace-step {
+      background: var(--code-bg);
+      color: #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+    }
+    .trace-step.base { border-left-color: var(--green); color: #86efac; }
+    .trace-step.final { border-left-color: var(--amber); color: #fde68a; font-weight: 700; }
+
+    .err-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .err-badge {
+      display: inline-block;
+      background: var(--red-bg);
+      color: var(--red);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .fix-line {
+      color: var(--green);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    details.solved-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    details.solved-item summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.98rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.solved-item[open] summary { margin-bottom: 12px; color: var(--accent); }
+  </style>
+</head>
+<body class="theme-dark">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">📘</div>
+        <div>
+          <h1>شرح مبسط: <span class="accent">Functions &amp; Lambda</span></h1>
+          <p class="subtitle">CET111 — Python_Functions_Lambda.pdf Simplified Visual Guide</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <a href="index.html" class="btn btn-primary btn-sm" style="text-decoration:none;">📝 ارجع لبنك الأسئلة (274 سؤال)</a>
+        <button class="icon-btn" id="themeToggle" title="تغيير المظهر">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <div class="guide-hero">
+      <div class="hero-pill">⚡ افهم الـ 17 صفحة في 5 دقائق — بدون تعقيد!</div>
+      <h2>شرح <span class="accent">Functions &amp; Lambda</span> بالبلدي + أمثلة تفاعلية</h2>
+      <p>كل المفاهيم، والفرق بين <code>print</code> و <code>return</code>، والـ <code>*args / **kwargs</code>، والـ <code>Recursion</code>، والـ <code>Lambda</code> مع <code>map / filter / sorted</code>، وأخطر 10 أفخاخ في الفاينل.</p>
+      <div class="toc-pills">
+        <a href="#part1">1️⃣ الدوال (Functions)</a>
+        <a href="#part2">2️⃣ اللامبدا (Lambda)</a>
+        <a href="#part3">3️⃣ أخطر 10 أفخاخ في الامتحان</a>
+        <a href="#part4">4️⃣ الـ 10 مسائل المحلولة</a>
+      </div>
+    </div>
+
+    <!-- ================= PART 1: FUNCTIONS ================= -->
+    <section class="guide-section" id="part1">
+      <h3>1️⃣ يعني إيه Function (دالة)؟</h3>
+      <div class="analogy-box">
+        🧃 <strong>تخيّل الدالة زي الخلاّط:</strong> بتحطلها مدخلات (<strong>Inputs / Arguments</strong>) → بتنفّذ خطوات جواها → وترجّعلك النتيجة النهائية باستخدام <strong><code>return</code></strong>. بتكتبها مرة واحدة وتناديها 100 مرة باسمها!
+      </div>
+
+      <div class="two-col">
+        <div class="mini-card">
+          <h4>📌 Parameter vs Argument</h4>
+          <p><strong>Parameter</strong> = الاسم اللي بين الأقواس في سطر <code>def</code>.<br/><strong>Argument</strong> = الرقم/القيمة الحقيقية اللي بتبعتها وقت الاستدعاء.</p>
+          <pre class="code-mini">def add(a, b):   # a, b = Parameters
+    return a + b
+
+print(add(3, 4)) # 3, 4 = Arguments</pre>
+          <span class="out-pill">Output: 7</span>
+        </div>
+
+        <div class="mini-card">
+          <h4>🎯 Default &amp; Keyword Arguments</h4>
+          <p>لو مبعتّش قيمة لـ <code>msg</code> بتاخد الافتراضية <code>"Hello"</code>. ولو كتبت اسم المعامل تقدر تبعتهم بأي ترتيب!</p>
+          <pre class="code-mini">def greet(name, msg="Hello"):
+    print(msg, name)
+
+greet("Ali")
+greet(msg="Hi", name="Sara")</pre>
+          <span class="out-pill">Hello Ali | Hi Sara</span>
+        </div>
+
+        <div class="mini-card">
+          <h4>📦 *args vs **kwargs (سؤال فاينل!)</h4>
+          <p><code>*args</code> بتلم القيم الزيادة في <strong>Tuple</strong>.<br/><code>**kwargs</code> بتلم القيم المسماة (<code>x=3</code>) في <strong>Dictionary</strong>.</p>
+          <pre class="code-mini">def f(*args, **kwargs):
+    print(args, kwargs)
+
+f(1, 2, x=3)</pre>
+          <span class="out-pill">(1, 2) {'x': 3}</span>
+        </div>
+
+        <div class="mini-card">
+          <h4>🎁 إرجاع أكتر من قيمة (Unpacking)</h4>
+          <p>الدالة تقدر ترجع أكتر من قيمة مع بعض، وبيرجعوا في <strong>Tuple</strong> وتقدر تفكهم في متغيرين.</p>
+          <pre class="code-mini">def calc(a, b):
+    return a + b, a * b
+
+s, p = calc(3, 4)
+print(s, p)</pre>
+          <span class="out-pill">Output: 7 12</span>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>🔥 أخطر قاعدة في الجزء ده: <code>print</code> مش هي <code>return</code>!</strong><br/>
+        • <code>print(x)</code> بتعرض الرقم على الشاشة وبس، <strong>ومش بترجع حاجة</strong> (الدالة بترجع <code>None</code>!).<br/>
+        • عشان كده لو عملت <code>r = show(5)</code> قيمة <code>r</code> هتبقى <code>None</code>، ولو عملت <code>show(5) + 1</code> هيطلعلك <code>TypeError</code>!
+      </div>
+
+      <!-- Interactive Recursion Visualizer -->
+      <div class="interactive-box">
+        <h4>🔄 جرّب بنفسك: إزاي الـ Recursion شغال في <code>fact(n)</code>؟</h4>
+        <p class="muted" style="margin-bottom:10px;">الدالة بتنادي نفسها برقم أصغر كل مرة لحد ما توصل لـ <strong>شرط التوقف (Base Case: <code>n &lt;= 1</code>)</strong> وترجع تحسب الناتج!</p>
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <label for="recRange" style="font-weight:800;">اختر قيمة n:</label>
+          <input type="range" id="recRange" min="1" max="6" value="4" style="width:180px;" />
+          <strong id="recNLabel" style="font-family:'JetBrains Mono',monospace; color:var(--accent); font-size:1.1rem;">n = 4</strong>
+        </div>
+        <div class="trace-steps" id="recTraceBox"></div>
+      </div>
+    </section>
+
+    <!-- ================= PART 2: LAMBDA ================= -->
+    <section class="guide-section" id="part2">
+      <h3>2️⃣ يعني إيه Lambda (الدالة المختصرة)؟</h3>
+      <div class="analogy-box">
+        ⚡ <strong>الـ Lambda هي دالة سريعة في سطر واحد من غير اسم:</strong> بتكتب <code>lambda المعاملات: النتيجة</code> — وبترجع النتيجة تلقائياً <strong>من غير كلمة <code>return</code></strong>!
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:16px;">
+        <table class="cheat-table">
+          <thead>
+            <tr><th>المقارنة</th><th><code>def</code> العادية</th><th><code>lambda</code> المختصرة</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>الاسم</strong></td><td>لازم ليها اسم</td><td>مجهولة (Anonymous)</td></tr>
+            <tr><td><strong>عدد السطور</strong></td><td>سطور كتير براحتك</td><td><strong>تعبير واحد فقط</strong> في سطر واحد</td></tr>
+            <tr><td><strong>كلمة <code>return</code></strong></td><td>تكتبها بإيدك</td><td><strong>تلقائية</strong> (ممنوع تكتب <code>return</code>!)</td></tr>
+            <tr><td><strong>أفضل استخدام</strong></td><td>الكود الطويل والمتكرر</td><td>مع <code>map</code> و <code>filter</code> و <code>sorted</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive map / filter / sorted Playground -->
+      <div class="interactive-box">
+        <h4>🎮 جرّب بنفسك: الفرق بين <code>map</code> و <code>filter</code> و <code>sorted</code> مع Lambda!</h4>
+        <div class="filter-chips" id="lambdaTabs" style="margin-bottom:12px;">
+          <button class="chip active" data-lmode="map">🔄 map (عدّل كل عنصر ×10)</button>
+          <button class="chip" data-lmode="filter">🔍 filter (اختار الزوجي بس)</button>
+          <button class="chip" data-lmode="sorted_desc">⬇️ sorted (تنازلي بـ -x)</button>
+          <button class="chip" data-lmode="sorted_tuple">🏆 sorted (رتّب الطلاب بالدرجة)</button>
+        </div>
+        <div id="lambdaPlaygroundBox"></div>
+      </div>
+    </section>
+
+    <!-- ================= PART 3: TOP 10 ERRORS & TRAPS ================= -->
+    <section class="guide-section" id="part3">
+      <h3>3️⃣ أخطر 10 أخطاء وتريكات في الامتحان (احفظهم صمّ!)</h3>
+      <div class="two-col" id="errorsGrid"></div>
+    </section>
+
+    <!-- ================= PART 4: 10 SOLVED PROBLEMS ================= -->
+    <section class="guide-section" id="part4">
+      <h3>4️⃣ الـ 10 مسائل المحلولة في الملف (اضغط على أي مسألة للشرح والكود)</h3>
+      <div id="solvedAccordion"></div>
+
+      <div style="text-align:center; margin-top:24px;">
+        <a href="index.html" class="btn btn-primary btn-lg" style="text-decoration:none;">🚀 جاهز؟ ارجع وحل أسئلة Functions &amp; Lambda في الموقع!</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>شرح مبسط وتفاعلي لملف <strong>Python_Functions_Lambda.pdf</strong> — بالتوفيق في فاينل CET111! 💪</p>
+  </footer>
+
+  <script>
+    // Theme sync
+    const savedTheme = localStorage.getItem("cet111_theme_v1") || "dark";
+    function applyTheme(m) {
+      document.body.classList.toggle("theme-light", m === "light");
+      document.body.classList.toggle("theme-dark", m !== "light");
+      document.getElementById("themeToggle").textContent = m === "light" ? "🌙" : "☀️";
+    }
+    applyTheme(savedTheme);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = document.body.classList.contains("theme-light") ? "dark" : "light";
+      applyTheme(next);
+      localStorage.setItem("cet111_theme_v1", next);
+    });
+
+    // 1. Recursion Visualizer
+    function renderRecursion(n) {
+      document.getElementById("recNLabel").textContent = `n = ${n}`;
+      const steps = [];
+      for (let i = n; i > 1; i--) {
+        steps.push(`<div class="trace-step">fact(${i})  →  ${i} * fact(${i - 1})</div>`);
+      }
+      steps.push(`<div class="trace-step base">fact(1)  →  1  ✅ (Base Case — وقفنا هنا!)</div>`);
+      let fact = 1;
+      const mults = [];
+      for (let i = n; i >= 1; i--) { fact *= i; mults.push(i); }
+      steps.push(`<div class="trace-step final">النتيجة النهائية = ${mults.join(" × ")} = ${fact}</div>`);
+      document.getElementById("recTraceBox").innerHTML = steps.join("");
+    }
+    document.getElementById("recRange").addEventListener("input", e => renderRecursion(Number(e.target.value)));
+    renderRecursion(4);
+
+    // 2. Interactive Lambda Playground
+    const LAMBDA_DEMOS = {
+      map: {
+        explain: "<strong>map()</strong> بتمر على <strong>كل عنصر</strong> في القائمة وتغيّره حسب دالة الـ lambda (لازم نحطها جوه <code>list()</code> عشان نطبعها).",
+        code: "n = [3, 1, 4, 2]\nres = list(map(lambda x: x * 10, n))\nprint(res)",
+        output: "[30, 10, 40, 20]"
+      },
+      filter: {
+        explain: "<strong>filter()</strong> بتسيب بس العناصر اللي الشرط عندها <code>True</code> وبتحذف الباقي <strong>بنفس الترتيب الأصلي</strong> (مش بترتّب!).",
+        code: "n = [3, 1, 4, 2]\nres = list(filter(lambda x: x % 2 == 0, n))\nprint(res)",
+        output: "[4, 2]"
+      },
+      sorted_desc: {
+        explain: "<strong>sorted(..., key=lambda x: -x)</strong> بترتب حسب سالب الرقم، يعني الأكبر يبقى الأصغر بالسالب → فترتب <strong>تنازلياً</strong>!",
+        code: "n = [3, 1, 4, 2]\nres = sorted(n, key=lambda x: -x)\nprint(res)",
+        output: "[4, 3, 2, 1]"
+      },
+      sorted_tuple: {
+        explain: "هنا كل عنصر عبارة عن Tuple <code>(الاسم, الدرجة)</code>، فـ <code>key=lambda x: x[1]</code> بتقول لـ sorted رتّب حسب <strong>الدرجة</strong>، ومع <code>reverse=True</code> من الأعلى للأقل!",
+        code: 's = [("Ali", 70), ("Sara", 95), ("Omar", 82)]\ns = sorted(s, key=lambda x: x[1], reverse=True)\nprint(s)',
+        output: "[('Sara', 95), ('Omar', 82), ('Ali', 70)]"
+      }
+    };
+
+    function renderLambdaDemo(mode) {
+      const d = LAMBDA_DEMOS[mode];
+      document.getElementById("lambdaPlaygroundBox").innerHTML = `
+        <p style="margin-bottom:8px; font-size:0.94rem;">${d.explain}</p>
+        <pre class="code-mini">${d.code}</pre>
+        <span class="out-pill">Output: ${d.output}</span>
+      `;
+    }
+    document.querySelectorAll("#lambdaTabs .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#lambdaTabs .chip").forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        renderLambdaDemo(btn.dataset.lmode);
+      });
+    });
+    renderLambdaDemo("map");
+
+    // 3. Top 10 Errors & Traps
+    const ERRORS = [
+      { badge: "SyntaxError", code: "def f(a=1, b):\n    pass", why: "المعامل اللي ليه قيمة افتراضية لازم ييجي في الآخر!", fix: "def f(b, a=1):" },
+      { badge: "UnboundLocalError", code: "x = 1\ndef f():\n    x += 1\nf()", why: "بتحاول تعدّل متغير عالمي جوه دالة من غير ما تقول global x!", fix: "اكتب global x جوه الدالة (أو مرّر x كـ parameter)." },
+      { badge: "TypeError (NoneType)", code: "def f(x): print(x)\nprint(f(2) + 1)", why: "f(2) بترجع None لأن مفيش return! ومينفعش None + 1.", fix: "استخدم return x بدل print(x)." },
+      { badge: "Logic Trap: Mutable Default", code: "def add(x, L=[]):\n    L.append(x)\n    return L\nprint(add(1), add(2))", why: "القائمة L=[] بتتشارك بين كل الاستدعاءات! الناتج: [1] ثم [1, 2]!", fix: "استخدم L=None، وجوه الدالة if L is None: L = []." },
+      { badge: "Logic Trap: Forgot ()", code: "def f(): return 5\nprint(f)", why: "نسيت الأقواس () فطبع <function f> بدل 5!", fix: "اكتب print(f()) بالأقواس." },
+      { badge: "RecursionError", code: "def f(n):\n    return f(n - 1)\nf(5)", why: "مفيش شرط توقف (Base Case) فالدالة بتنادي نفسها للأبد!", fix: "أضف شرط توقف زي if n <= 1: return 1." },
+      { badge: "SyntaxError (Lambda)", code: "f = lambda x: return x\ng = lambda x: y = x + 1", why: "ممنوع كتابة return أو تعيين (=) جوه lambda!", fix: "f = lambda x: x  |  g = lambda x: x + 1" },
+      { badge: "TypeError (map/filter)", code: "m = map(lambda x: x, [1, 2])\nprint(m[0])   # أو len(f)", why: "كائن map أو filter مش List فمينفعش [0] ولا len()!", fix: "حوّله لـ list الأول: list(m)[0] و len(list(f))." },
+      { badge: "Logic Trap: map Used Once!", code: "m = map(lambda x: x*2, [1, 2])\nlist(m)\nprint(list(m))  # [] !", why: "كائن map بيتستهلك مرة واحدة بس! التانية بترجع قائمة فاضية []!", fix: "احفظ النتيجة في متغير: res = list(m)." },
+      { badge: "Logic Trap: Lambda in Loop", code: "f = [lambda: i for i in range(3)]\nprint(f[0]())  # Output: 2 !", why: "الـ lambda بتقرا آخر قيمة لـ i بعد ما اللوب خلص (2)!", fix: "ثبّت القيمة بـ default arg: lambda i=i: i." }
+    ];
+    document.getElementById("errorsGrid").innerHTML = ERRORS.map(e => `
+      <div class="err-card">
+        <span class="err-badge">💥 ${e.badge}</span>
+        <pre class="code-mini">${e.code}</pre>
+        <p style="font-size:0.86rem; color:var(--text-muted);">${e.why}</p>
+        <div class="fix-line">✅ الحل: ${e.fix}</div>
+      </div>
+    `).join("");
+
+    // 4. 10 Solved Problems Accordion
+    const SOLVED = [
+      { title: "1) Even or Odd Function", tip: "لو n % 2 == 0 رجّع Even وإلا رجّع Odd.", code: 'def check(n):\n    if n % 2 == 0:\n        return "Even"\n    return "Odd"\nprint(check(7))', out: "Odd" },
+      { title: "2) Factorial with a Loop", tip: "ابدأ f = 1 (مش 0!) واضرب من 1 لحد n + 1.", code: "def fact(n):\n    f = 1\n    for i in range(1, n + 1):\n        f *= i\n    return f\nprint(fact(5))", out: "120" },
+      { title: "3) Factorial with Recursion", tip: "شرط التوقف n <= 1 يرجع 1، وإلا n * fact(n - 1).", code: "def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\nprint(fact(4))", out: "24" },
+      { title: "4) Fibonacci List fib(n)", tip: "ابدأ a, b = 0, 1 وكل لفة ضيف a وحدّث a, b = b, a + b.", code: "def fib(n):\n    L = []\n    a, b = 0, 1\n    while len(L) < n:\n        L.append(a)\n        a, b = b, a + b\n    return L\nprint(fib(6))", out: "[0, 1, 1, 2, 3, 5]" },
+      { title: "5) Prime Number prime(n)", tip: "تريكة: افحص n < 2 أولاً، وحط return True بره اللوب!", code: "def prime(n):\n    if n < 2:\n        return False\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True\nprint(prime(9))", out: "False" },
+      { title: "6) Rectangle of Stars rect(r, c)", tip: "Outer loop للصفوف r و inner loop للأعمدة c، و print() بعد كل صف.", code: 'def rect(r, c):\n    for i in range(r):\n        for j in range(c):\n            print("*", end="")\n        print()\nrect(2, 4)', out: "****\n****" },
+      { title: "7) Lambda: Pass or Fail", tip: "Short-hand if/else جوه lambda في سطر واحد!", code: 'result = lambda s: "Pass" if s >= 50 else "Fail"\nprint(result(65))', out: "Pass" },
+      { title: "8) Lambda with filter (Evens)", tip: "filter تحتفظ باللي شرطه True وبنفس الترتيب.", code: "n = [1, 2, 3, 4, 5, 6]\nprint(list(filter(lambda x: x % 2 == 0, n)))", out: "[2, 4, 6]" },
+      { title: "9) Lambda with map (Squares)", tip: "map تطبّق التربيع x**2 على كل عنصر.", code: "n = [1, 2, 3]\nprint(list(map(lambda x: x ** 2, n)))", out: "[1, 4, 9]" },
+      { title: "10) Lambda with sorted (Students by Grade)", tip: "key=lambda x: x[1] يرتب حسب الدرجة، و reverse=True من الأعلى للأقل.", code: 's = [("Ali", 70), ("Sara", 95), ("Omar", 82)]\nprint(sorted(s, key=lambda x: x[1], reverse=True))', out: "[('Sara', 95), ('Omar', 82), ('Ali', 70)]" }
+    ];
+    document.getElementById("solvedAccordion").innerHTML = SOLVED.map(s => `
+      <details class="solved-item">
+        <summary><span>${s.title}</span><span class="out-pill">Output: ${s.out.replace(/\n/g, " / ")}</span></summary>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">💡 <strong>الفكرة:</strong> ${s.tip}</p>
+        <pre class="code-mini">${s.code}</pre>
+      </details>
+    `).join("");
+  </script>
+</body>
+</html>
