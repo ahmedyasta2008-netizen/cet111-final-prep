@@ -4,7 +4,7 @@
 // =========================================================================
 
 const LECTURES_META = [
-  { id: "past_finals", label: "🏆 فاينل سنين فاتت", title: "Real Past Finals (Fall 23 & Spring 23)", desc: "أهم 30 سؤال وتريكة متكررة من امتحانات الفاينل الحقيقية السابقة (السويدي)" },
+  { id: "past_finals", label: "🏆 فاينل Fall 2023", title: "Real Past Final (Fall 2023)", desc: "أهم 22 سؤال وتريكة متكررة من امتحان فاينل Fall 2023 الحقيقي (السويدي)" },
   { id: "expected", label: "⭐ متوقع للفاينل", title: "Functions, Lambda, Errors & Flowcharts", desc: "من أحدث 3 ملفات متوقعة: Functions, *args, Recursion, Lambda, All Python Errors" },
   { id: "samples", label: "🔥 نماذج فعلية", title: "Real Past Quizzes (Samples 1–9)", desc: "أسئلة كويزات Fall 2026 الحقيقية: Nested Loops, Tracing, Errors & Dicts" },
   { id: "lec1", label: "المحاضرة 1", title: "Introduction to Computers", desc: "Hardware, CPU, Buses, Memory Hierarchy, Networks, OS" },
@@ -2593,85 +2593,22 @@ const QUESTIONS = [
     source: "Python_Flowcharts.pdf - Page 11"
   },
 
-  // ==================== REAL PAST FINALS (FALL 2023 & SPRING 2023) ====================
-  {
-    id: "pf_1", lecture: "past_finals", type: "output", trick: true, repeated: true,
-    question: "Exponentiation associativity trap! What is the value of x after executing x = 2 ** 3 ** 2?",
-    code: "x = 2 ** 3 ** 2\nprint(x)",
-    ltrOptions: true,
-    options: [
-      "512",
-      "64",
-      "576",
-      "72"
-    ],
-    answer: 0,
-    explanation: "تريكة فظيعة من فاينل Spring 23! معامل الأس (**) بيُحسب من اليمين للشمال (Right-associative)! يعني 2 ** (3 ** 2) = 2 ** 9 = 512، مش (2 ** 3) ** 2 = 64!",
-    rule: "Exponentiation (**) is right-to-left: 2 ** 3 ** 2 = 2 ** (3 ** 2) = 512!",
-    source: "Spring 2023 Final — Q22"
-  },
+  // ==================== REAL PAST FINAL (FALL 2023) ====================
   {
     id: "pf_2", lecture: "past_finals", type: "output", trick: true, repeated: true,
-    question: "Compound assignment precedence! What are the outputs of Code 1 and Code 2?",
-    code: "# Code 1:\nx = 5\nx *= 2 + 3\nprint(x)\n\n# Code 2:\ny = 5\ny += y + y\nprint(y)",
-    ltrOptions: true,
-    options: [
-      "13 and 10",
-      "25 and 15",
-      "15 and 15",
-      "25 and 10"
-    ],
-    answer: 1,
-    explanation: "تريكة اتكررت في فاينل Spring 23 و Fall 23! في المعاملات المركبة (*= و +=) الطرف اليمين كله بيتحسب الأول كأنه بين أقواس! يعني x = 5 * (2 + 3) = 25، و y = 5 + (5 + 5) = 15!",
-    rule: "x *= a + b means x = x * (a + b) — the entire right side is evaluated first!",
-    source: "Spring 2023 Final Q25 & Fall 2023 Final Q60"
-  },
-  {
-    id: "pf_3", lecture: "past_finals", type: "output", trick: true, repeated: true,
-    question: "Enclosing scope trap! What is the output of the following nested functions?",
-    code: "x = 10\ndef foo():\n    x = 5\n    def bar():\n        print(x)\n    bar()\nfoo()",
+    question: "Compound assignment precedence! What is the output of the following code?",
+    code: "x = 5\nx += x + x\nprint(x)",
     ltrOptions: true,
     options: [
       "5",
       "10",
-      "Error",
-      "None"
+      "15",
+      "20"
     ],
-    answer: 0,
-    explanation: "الدالة الداخلية bar() بتدور على x في نطاقها المحلي (مفيش)، فبتطلع للنطاق اللي فوقها مباشرةً (Enclosing scope: foo) فتلاقي x = 5 وتطبع 5 (مش 10)!",
-    rule: "Python LEGB scope lookup: Local → Enclosing (outer function) → Global → Built-in.",
-    source: "Spring 2023 Final — Q12"
-  },
-  {
-    id: "pf_4", lecture: "past_finals", type: "output", trick: true, repeated: true,
-    question: "What is the output of calling display(emp='Kelly', salary=9000) with **kwargs?",
-    code: 'def display(**kwargs):\n    for i in kwargs:\n        print(i)\n\ndisplay(emp="Kelly", salary=9000)',
-    ltrOptions: true,
-    options: [
-      "TypeError",
-      "Kelly\n9000",
-      "('emp', 'Kelly')\n('salary', 9000)",
-      "emp\nsalary"
-    ],
-    answer: 3,
-    explanation: "**kwargs عبارة عن Dictionary، والدوران المباشر for i in kwargs بيمر على الـ Keys فقط، فيطبع emp ثم salary!",
-    rule: "**kwargs is a dict, so iterating directly over it prints the parameter NAMES (keys).",
-    source: "Spring 2023 Final — Q30"
-  },
-  {
-    id: "pf_5", lecture: "past_finals", type: "error", trick: true, repeated: true,
-    question: "What happens when keyword arguments are passed to a function accepting only *args?",
-    code: 'def display_person(*args):\n    for i in args:\n        print(i)\n\ndisplay_person(name="Emma", age="25")',
-    options: [
-      "TypeError (got an unexpected keyword argument 'name')",
-      "Prints Emma then 25",
-      "Prints name then age",
-      "Prints ('name', 'Emma')"
-    ],
-    answer: 0,
-    explanation: "*args بيستقبل Positional arguments فقط (بدون أسماء). لو بعتله keyword arguments زي name='Emma' بيرفع TypeError! (اللي بيستقبلهم هو **kwargs).",
-    rule: "*args accepts positional arguments ONLY; keyword arguments require **kwargs.",
-    source: "Spring 2023 Final — Q33"
+    answer: 2,
+    explanation: "في المعامل المركّب (+=) الطرف اليمين كله بيتحسب الأول كأنه بين أقواس: x = x + (x + x) = 5 + (5 + 5) = 15!",
+    rule: "x += x + x evaluates the entire right side first: 5 + (5 + 5) = 15!",
+    source: "Fall 2023 Final — Q60"
   },
   {
     id: "pf_6", lecture: "past_finals", type: "output", trick: true, repeated: true,
@@ -2717,38 +2654,6 @@ const QUESTIONS = [
     explanation: "فخ رهيب في فاينل Fall 23 (قارنه بـ Q20)! هنا مكتوب x += 1 مش x -= 1! فـ x بتزيد 5, 6, 7, ... وعمرها ما هتبقى <= 0، فاللوب مش هيقف أبداً ومش هيوصل لـ print(f) فالناتج Nothing!",
     rule: "Always check the update direction (+= vs -=) in a while loop!",
     source: "Fall 2023 Final — Q68"
-  },
-  {
-    id: "pf_9", lecture: "past_finals", type: "output", trick: true, repeated: true,
-    question: "What is the output of this while loop with step -= 2?",
-    code: "x = 15\nwhile x >= 0:\n    if x % 5 == 0:\n        print(x, end=' ')\n    x -= 2",
-    ltrOptions: true,
-    options: [
-      "15 10 5 0",
-      "15 13 11 9 7 5 3 1",
-      "15 10 5",
-      "15 5"
-    ],
-    answer: 3,
-    explanation: "تريكة ذكية! x بتبدأ بـ 15 وتنقص 2 كل مرة: 15, 13, 11, 9, 7, 5, 3, 1 (كلها فردية! مفيش 10 ولا 0!). الأرقام اللي بتقبل القسمة على 5 منهم هما 15 و 5 فقط!",
-    rule: "Trace the actual values visited by the step (-= 2 skips 10 and 0!).",
-    source: "Spring 2023 Final — Q39"
-  },
-  {
-    id: "pf_10", lecture: "past_finals", type: "output", trick: true, repeated: true,
-    question: "What is the output of the following while loop?",
-    code: "x = 1\nwhile x < 20:\n    x *= 3\n    if x < 10:\n        print(x, end=' ')",
-    ltrOptions: true,
-    options: [
-      "3 9",
-      "1 3 9",
-      "3",
-      "3 6 9"
-    ],
-    answer: 0,
-    explanation: "x=1 → تضرب في 3 تبقى 3 (<10 فيطبع 3). اللفة التانية: 3*3 = 9 (<10 فيطبع 9). اللفة التالتة: 9*3 = 27 (مش <10 فميطبعهوش واللوب يقف). الناتج: 3 9.",
-    rule: "Trace x *= 3 BEFORE the if check: 1 → 3 → 9 → 27.",
-    source: "Spring 2023 Final — Q36"
   },
   {
     id: "pf_11", lecture: "past_finals", type: "output", trick: true, repeated: true,
@@ -2933,25 +2838,9 @@ const QUESTIONS = [
       "There is no difference"
     ],
     answer: 0,
-    explanation: "سؤال اتكرر في فاينل Spring 23 و Fall 23! الحرف s في dumps و loads معناه String: json.dumps() بترجع String، بينما json.dump(obj, file) بتكتب مباشرة جوه ملف!",
+    explanation: "سؤال اتكرر في فاينل Fall 23! الحرف s في dumps و loads معناه String: json.dumps() بترجع String، بينما json.dump(obj, file) بتكتب مباشرة جوه ملف!",
     rule: "dump/load → File | dumps/loads (s = string) → String!",
-    source: "Spring 2023 Final Q64, Q67 & Fall 2023 Final Q1, Q18"
-  },
-  {
-    id: "pf_23", lecture: "past_finals", type: "output", trick: true, repeated: true,
-    question: "What is the output of this reverse-indexing loop?",
-    code: "items = ['a', 'b', 'c', 'd']\nresult = []\nfor i in range(len(items) - 1, -1, -1):\n    result.append(items[i])\nprint(result)",
-    ltrOptions: true,
-    options: [
-      "['d', 'c', 'b', 'a']",
-      "['a', 'b', 'c', 'd']",
-      "['d', 'c', 'b']",
-      "['c', 'b', 'a']"
-    ],
-    answer: 0,
-    explanation: "range(3, -1, -1) بتولد الفهارس 3, 2, 1, 0 بالترتيب العكسي، فتضيف 'd', 'c', 'b', 'a' إلى result.",
-    rule: "range(len(L) - 1, -1, -1) iterates through all indexes in reverse from last to 0.",
-    source: "Spring 2023 Final — Q38"
+    source: "Fall 2023 Final — Q1 & Q18"
   },
   {
     id: "pf_24", lecture: "past_finals", type: "output", trick: true, repeated: true,
@@ -2968,21 +2857,6 @@ const QUESTIONS = [
     explanation: "100 * 80 / 90 = 88.888... ثم دالة int(...) بتشيل الكسر تماماً (بدون تقريب!) فبتبقى 88!",
     rule: "int(88.888) truncates the decimal part to 88 (it does NOT round to 89!).",
     source: "Fall 2023 Final — Q28"
-  },
-  {
-    id: "pf_25", lecture: "past_finals", type: "error", trick: true, repeated: true,
-    question: "What happens when you call my_set.remove(2, 3) with two arguments?",
-    code: "my_set = {1, 2, 3, 4}\nmy_set.remove(2, 3)\nprint(my_set)",
-    options: [
-      "TypeError (remove() takes exactly one argument, 2 given)",
-      "{1, 4}",
-      "{1, 2, 3}",
-      "{1, 3, 4}"
-    ],
-    answer: 0,
-    explanation: "دالة remove() في الـ Set (أو الـ List) بتاخد عنصر واحد فقط! تمرير عنصرين (2, 3) بيرفع TypeError.",
-    rule: "remove() accepts ONLY 1 argument!",
-    source: "Spring 2023 Final — Q34"
   },
   {
     id: "pf_26", lecture: "past_finals", type: "concept", trick: false, repeated: true,
