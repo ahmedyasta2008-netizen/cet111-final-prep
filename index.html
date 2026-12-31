@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعة الفاينل الشاملة — CET111 Introduction to Computer & Programming</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-dark">
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🐍</div>
+        <div>
+          <h1>مراجعة فاينل <span class="accent">CET111</span></h1>
+          <p class="subtitle">Introduction to Computer &amp; Programming — Fall 2026/2027</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="mainNav">
+        <button class="nav-btn active" data-view="home">🏠 الرئيسية</button>
+        <button class="nav-btn" data-view="practice">📝 بنك الأسئلة</button>
+        <button class="nav-btn" data-view="exam">⏱️ محاكاة الفاينل</button>
+        <button class="nav-btn" data-view="mistakes">
+          🔁 أخطائي <span class="badge-count" id="mistakesCountBadge">0</span>
+        </button>
+        <button class="nav-btn" data-view="cheatsheet">⚡ ملخص التريكات</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" title="تغيير المظهر (فاتح / داكن)">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ================= HOME / DASHBOARD VIEW ================= -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-text">
+          <div class="hero-pill">🎯 استعداد كامل للفاينل — 10 محاضرات + Lab 05 + Revision + Samples 1–9 + Functions &amp; Errors</div>
+          <h2>اتدرّب على كل <span class="accent">الأسئلة والتريكات</span> وراجع أخطائك فوراً</h2>
+          <p>
+            الأسئلة كلها <strong>بالـ English</strong> زي الفاينل بالظبط — <strong>مرّر الماوس أو اضغط على أي كلمة إنجليزي</strong> هتطلعلك ترجمتها بالعربي فوراً! ولو غلطت في أي سؤال بيظهرلك تحته <strong>الشرح التفصيلي + القاعدة الذهبية</strong>.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="btnStartTricks">🔥 ابدأ بأهم التريكات</button>
+            <button class="btn btn-secondary btn-lg" id="btnStartAll">📚 حل البنك الشامل (MCQ + مقالي)</button>
+            <button class="btn btn-outline btn-lg" id="btnStartWritten">✍️ المقالي والكود فقط (34)</button>
+            <button class="btn btn-outline btn-lg" id="btnStartExam">⏱️ امتحان فاينل تجريبي</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <span class="stat-value" id="statTotalQ">0</span>
+            <span class="stat-label">إجمالي الأسئلة</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statSolved">0</span>
+            <span class="stat-label">تم حلها</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value accent-green" id="statAccuracy">0%</span>
+            <span class="stat-label">نسبة الدقة</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value accent-red" id="statMistakes">0</span>
+            <span class="stat-label">أخطاء للمراجعة</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h3>📚 اختر المحاضرة للتدريب المباشر</h3>
+        <button class="btn btn-ghost btn-sm" id="btnResetProgress">🔄 تصفير التقدم</button>
+      </div>
+
+      <div class="lectures-grid" id="lecturesGrid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ================= PRACTICE VIEW ================= -->
+    <section id="view-practice" class="view">
+      <div class="filters-bar">
+        <div class="filter-group">
+          <label for="lectureFilter">المحاضرة:</label>
+          <select id="lectureFilter" class="select-input">
+            <option value="all">كل المحاضرات</option>
+          </select>
+        </div>
+
+        <div class="filter-chips" id="tagFilters">
+          <button class="chip active" data-filter="all">الكل (MCQ + مقالي)</button>
+          <button class="chip" data-filter="trick">🔥 تريكات الفاينل</button>
+          <button class="chip" data-filter="repeated">🔁 متكرر ومهم</button>
+          <button class="chip" data-filter="written">✍️ مقالي وكود</button>
+          <button class="chip" data-filter="output">💻 Find Output</button>
+          <button class="chip" data-filter="error">🐛 Find Error</button>
+          <button class="chip" data-filter="concept">📖 مفاهيم ومقارنات</button>
+          <button class="chip" data-filter="unanswered">⏳ لم يُحل بعد</button>
+        </div>
+
+        <div class="filter-actions">
+          <button class="btn btn-outline btn-sm" id="btnShuffle">🔀 خلط الأسئلة</button>
+        </div>
+      </div>
+
+      <!-- Progress Header -->
+      <div class="quiz-progress-bar">
+        <div class="quiz-meta">
+          <span id="qCounter">سؤال 1 من 10</span>
+          <span class="score-pill">✅ صح: <strong id="sessionCorrect">0</strong></span>
+          <span class="score-pill wrong">❌ غلط: <strong id="sessionWrong">0</strong></span>
+          <span class="score-pill streak">🔥 سلسلة: <strong id="sessionStreak">0</strong></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="practiceQuizContainer"></div>
+
+      <!-- Navigation Controls -->
+      <div class="quiz-nav-controls" id="practiceControls">
+        <button class="btn btn-outline" id="btnPrevQ">→ السابق</button>
+        <div class="kbd-hint">اختصارات: أرقام 1-4 للاختيار • Enter للسؤال التالي</div>
+        <button class="btn btn-primary" id="btnNextQ">التالي ←</button>
+      </div>
+    </section>
+
+    <!-- ================= EXAM SIMULATOR VIEW ================= -->
+    <section id="view-exam" class="view">
+      <div id="examSetup" class="exam-setup-card">
+        <div class="exam-icon">🎓</div>
+        <h2>محاكاة امتحان الفاينل — CET111</h2>
+        <p>امتحان شامل ومتنوع بيركز على التريكات والأسئلة المتكررة من كل المحاضرات الـ 10 + Lab 05 + Revision.</p>
+        <div class="exam-options-grid">
+          <div class="exam-option-box">
+            <label for="examCountSelect">عدد الأسئلة</label>
+            <select id="examCountSelect" class="select-input">
+              <option value="20">20 سؤال (مراجعة سريعة)</option>
+              <option value="40" selected>40 سؤال (امتحان فاينل كامل)</option>
+              <option value="60">60 سؤال (تحدي شامل)</option>
+            </select>
+          </div>
+          <div class="exam-option-box">
+            <label for="examFocusSelect">التركيز</label>
+            <select id="examFocusSelect" class="select-input">
+              <option value="weighted" selected>🔥 متوازن مع تركيز عالي على التريكات</option>
+              <option value="tricks">⚡ تريكات وأخطاء شائعة فقط</option>
+              <option value="all">📚 عشوائي من كل المنهج</option>
+            </select>
+          </div>
+          <div class="exam-option-box">
+            <label for="examTimeSelect">الوقت</label>
+            <select id="examTimeSelect" class="select-input">
+              <option value="20">20 دقيقة</option>
+              <option value="45" selected>45 دقيقة</option>
+              <option value="60">60 دقيقة</option>
+              <option value="0">بدون مؤقت</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg" id="btnLaunchExam">🚀 ابدأ الامتحان الآن</button>
+      </div>
+
+      <div id="examActive" class="hidden">
+        <div class="exam-topbar">
+          <div class="exam-info">
+            <span id="examQCounter">سؤال 1 من 40</span>
+            <span class="answered-pill">تمت الإجابة: <strong id="examAnsweredCount">0</strong></span>
+          </div>
+          <div class="exam-timer" id="examTimer">⏱️ 45:00</div>
+          <button class="btn btn-danger btn-sm" id="btnFinishExam">إنهاء وتسليم الامتحان</button>
+        </div>
+
+        <div class="exam-dots" id="examDots"></div>
+        <div id="examQuestionContainer"></div>
+
+        <div class="quiz-nav-controls">
+          <button class="btn btn-outline" id="btnExamPrev">→ السابق</button>
+          <button class="btn btn-primary" id="btnExamNext">التالي ←</button>
+        </div>
+      </div>
+
+      <div id="examResults" class="hidden">
+        <!-- Populated after submission -->
+      </div>
+    </section>
+
+    <!-- ================= MISTAKES REVIEW VIEW ================= -->
+    <section id="view-mistakes" class="view">
+      <div class="section-header">
+        <div>
+          <h3>🔁 بنك أخطائي للمراجعة</h3>
+          <p class="muted">أي سؤال بتغلط فيه بيتحفظ هنا تلقائياً عشان ترجعله وتثبته في دماغك قبل الامتحان.</p>
+        </div>
+        <div class="mistakes-actions">
+          <button class="btn btn-primary btn-sm" id="btnPracticeMistakes">🎯 اتدرّب على أخطائي الآن</button>
+          <button class="btn btn-ghost btn-sm" id="btnClearMistakes">🗑️ مسح القائمة</button>
+        </div>
+      </div>
+      <div id="mistakesList"></div>
+    </section>
+
+    <!-- ================= CHEATSHEET / TRICKS VAULT VIEW ================= -->
+    <section id="view-cheatsheet" class="view">
+      <div class="section-header">
+        <div>
+          <h3>⚡ ملخص التريكات الذهبية ومقارنات الفاينل</h3>
+          <p class="muted">أهم النقاط المتكررة من المحاضرات وملف Revision.pdf في مكان واحد للمراجعة ليلة الامتحان.</p>
+        </div>
+      </div>
+
+      <!-- Comparison Table: List vs Tuple vs Dict vs Set -->
+      <div class="cheat-card">
+        <h4>📊 المقارنة الشاملة: List vs Tuple vs Dictionary vs Set (من Revision.pdf)</h4>
+        <div class="table-wrap">
+          <table class="cheat-table">
+            <thead>
+              <tr>
+                <th>الخاصية</th>
+                <th>List <code>[ ]</code></th>
+                <th>Tuple <code>( )</code></th>
+                <th>Dictionary <code>{k: v}</code></th>
+                <th>Set <code>{ }</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>فارغ (Empty)</strong></td>
+                <td><code>[]</code></td>
+                <td><code>()</code></td>
+                <td><code>{}</code> ⚠️</td>
+                <td><code>set()</code> ⚠️ (ليس <code>{}</code>!)</td>
+              </tr>
+              <tr>
+                <td><strong>عنصر واحد</strong></td>
+                <td><code>["a"]</code></td>
+                <td><code>("a",)</code> ⚠️ لازم فاصلة!</td>
+                <td><code>{"k": 1}</code></td>
+                <td><code>{"a"}</code></td>
+              </tr>
+              <tr>
+                <td><strong>مرتب (Ordered)؟</strong></td>
+                <td>✅ نعم</td>
+                <td>✅ نعم</td>
+                <td>✅ نعم (Python 3.7+)</td>
+                <td>❌ لا</td>
+              </tr>
+              <tr>
+                <td><strong>قابل للتعديل؟</strong></td>
+                <td>✅ نعم</td>
+                <td>❌ لا (Immutable)</td>
+                <td>✅ نعم</td>
+                <td>إضافة/حذف فقط (العناصر ثابتة)</td>
+              </tr>
+              <tr>
+                <td><strong>التكرار (Duplicates)</strong></td>
+                <td>✅ مسموح</td>
+                <td>✅ مسموح</td>
+                <td>Keys: ❌ (الأخير يكسب)<br/>Values: ✅</td>
+                <td>❌ ممنوع<br/>(<code>True==1</code>, <code>False==0</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Indexing / Slicing</strong></td>
+                <td>✅ نعم</td>
+                <td>✅ نعم</td>
+                <td>بالـ Key فقط (لا slicing)</td>
+                <td>❌ لا indexing ولا slicing</td>
+              </tr>
+              <tr>
+                <td><strong>نوع العناصر</strong></td>
+                <td>أي نوع</td>
+                <td>أي نوع</td>
+                <td>Keys: Immutable فقط<br/>Values: أي نوع</td>
+                <td>Immutable (Hashable) فقط</td>
+              </tr>
+              <tr>
+                <td><strong>أهم الـ Methods</strong></td>
+                <td><code>append, extend, insert, remove, pop, sort, reverse, copy, count, index</code></td>
+                <td><code>count(), index()</code> فقط!</td>
+                <td><code>get, setdefault, keys, values, items, update, pop, popitem, copy</code></td>
+                <td><code>add, update, remove, discard, pop, union, intersection, difference</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Top 18 Exam Traps -->
+      <div class="cheat-card">
+        <h4>🔥 أهم 18 تريكة بتيجي في الامتحان (احفظها كويس!)</h4>
+        <div class="traps-grid" id="trapsGrid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- File Modes Quick Ref -->
+      <div class="cheat-card">
+        <h4>📁 ملخص أوضاع الملفات <code>open(filename, mode)</code> (Lecture 10)</h4>
+        <div class="table-wrap">
+          <table class="cheat-table">
+            <thead>
+              <tr>
+                <th>Mode</th>
+                <th>الوظيفة</th>
+                <th>لو الملف غير موجود</th>
+                <th>لو الملف موجود</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>"r"</code> (الافتراضي)</td>
+                <td>قراءة (Read)</td>
+                <td>❌ <code>FileNotFoundError</code></td>
+                <td>يقرأ من البداية</td>
+              </tr>
+              <tr>
+                <td><code>"w"</code></td>
+                <td>كتابة (Write)</td>
+                <td>✅ ينشئ ملف جديد</td>
+                <td>⚠️ <strong>يمسح المحتوى القديم</strong> (Overwrite)</td>
+              </tr>
+              <tr>
+                <td><code>"a"</code></td>
+                <td>إضافة (Append)</td>
+                <td>✅ ينشئ ملف جديد</td>
+                <td>✅ يضيف في آخر الملف</td>
+              </tr>
+              <tr>
+                <td><code>"x"</code></td>
+                <td>إنشاء (Create)</td>
+                <td>✅ ينشئ ملف جديد</td>
+                <td>❌ <code>FileExistsError</code></td>
+              </tr>
+              <tr>
+                <td><code>"rb" / "wb"</code></td>
+                <td>ملفات Binary (صور...)</td>
+                <td colspan="2">قراءة صورة بـ <code>"r"</code> بتطلع <code>UnicodeDecodeError</code>!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>تم تصميم المنصة بناءً على محاضرات <strong>CET111 (Lectures 1–10 + Lab 05 + Revision)</strong> — بالتوفيق في الفاينل! 💪</p>
+  </footer>
+
+  <!-- Floating Word Translation Tooltip -->
+  <div id="wordTooltip" class="word-tooltip hidden" dir="rtl"></div>
+
+  <script src="questions.js"></script>
+  <script src="written.js"></script>
+  <script src="grader.js"></script>
+  <script src="dictionary.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
