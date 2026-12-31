@@ -4,6 +4,7 @@
 // =========================================================================
 
 const LECTURES_META = [
+  { id: "past_finals", label: "🏆 فاينل سنين فاتت", title: "Real Past Finals (Fall 23 & Spring 23)", desc: "أهم 30 سؤال وتريكة متكررة من امتحانات الفاينل الحقيقية السابقة (السويدي)" },
   { id: "expected", label: "⭐ متوقع للفاينل", title: "Functions, Lambda, Errors & Flowcharts", desc: "من أحدث 3 ملفات متوقعة: Functions, *args, Recursion, Lambda, All Python Errors" },
   { id: "samples", label: "🔥 نماذج فعلية", title: "Real Past Quizzes (Samples 1–9)", desc: "أسئلة كويزات Fall 2026 الحقيقية: Nested Loops, Tracing, Errors & Dicts" },
   { id: "lec1", label: "المحاضرة 1", title: "Introduction to Computers", desc: "Hardware, CPU, Buses, Memory Hierarchy, Networks, OS" },
@@ -2590,5 +2591,472 @@ const QUESTIONS = [
     explanation: 'الحروف المتحركة (a, e, i, o, u) في كلمة "programming" هي: o, a, i → عددهم 3 حروف.',
     rule: 'Check vowels cleanly with: if ch in "aeiou": after converting to .lower().',
     source: "Python_Flowcharts.pdf - Page 11"
+  },
+
+  // ==================== REAL PAST FINALS (FALL 2023 & SPRING 2023) ====================
+  {
+    id: "pf_1", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "Exponentiation associativity trap! What is the value of x after executing x = 2 ** 3 ** 2?",
+    code: "x = 2 ** 3 ** 2\nprint(x)",
+    ltrOptions: true,
+    options: [
+      "512",
+      "64",
+      "576",
+      "72"
+    ],
+    answer: 0,
+    explanation: "تريكة فظيعة من فاينل Spring 23! معامل الأس (**) بيُحسب من اليمين للشمال (Right-associative)! يعني 2 ** (3 ** 2) = 2 ** 9 = 512، مش (2 ** 3) ** 2 = 64!",
+    rule: "Exponentiation (**) is right-to-left: 2 ** 3 ** 2 = 2 ** (3 ** 2) = 512!",
+    source: "Spring 2023 Final — Q22"
+  },
+  {
+    id: "pf_2", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "Compound assignment precedence! What are the outputs of Code 1 and Code 2?",
+    code: "# Code 1:\nx = 5\nx *= 2 + 3\nprint(x)\n\n# Code 2:\ny = 5\ny += y + y\nprint(y)",
+    ltrOptions: true,
+    options: [
+      "13 and 10",
+      "25 and 15",
+      "15 and 15",
+      "25 and 10"
+    ],
+    answer: 1,
+    explanation: "تريكة اتكررت في فاينل Spring 23 و Fall 23! في المعاملات المركبة (*= و +=) الطرف اليمين كله بيتحسب الأول كأنه بين أقواس! يعني x = 5 * (2 + 3) = 25، و y = 5 + (5 + 5) = 15!",
+    rule: "x *= a + b means x = x * (a + b) — the entire right side is evaluated first!",
+    source: "Spring 2023 Final Q25 & Fall 2023 Final Q60"
+  },
+  {
+    id: "pf_3", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "Enclosing scope trap! What is the output of the following nested functions?",
+    code: "x = 10\ndef foo():\n    x = 5\n    def bar():\n        print(x)\n    bar()\nfoo()",
+    ltrOptions: true,
+    options: [
+      "5",
+      "10",
+      "Error",
+      "None"
+    ],
+    answer: 0,
+    explanation: "الدالة الداخلية bar() بتدور على x في نطاقها المحلي (مفيش)، فبتطلع للنطاق اللي فوقها مباشرةً (Enclosing scope: foo) فتلاقي x = 5 وتطبع 5 (مش 10)!",
+    rule: "Python LEGB scope lookup: Local → Enclosing (outer function) → Global → Built-in.",
+    source: "Spring 2023 Final — Q12"
+  },
+  {
+    id: "pf_4", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "What is the output of calling display(emp='Kelly', salary=9000) with **kwargs?",
+    code: 'def display(**kwargs):\n    for i in kwargs:\n        print(i)\n\ndisplay(emp="Kelly", salary=9000)',
+    ltrOptions: true,
+    options: [
+      "TypeError",
+      "Kelly\n9000",
+      "('emp', 'Kelly')\n('salary', 9000)",
+      "emp\nsalary"
+    ],
+    answer: 3,
+    explanation: "**kwargs عبارة عن Dictionary، والدوران المباشر for i in kwargs بيمر على الـ Keys فقط، فيطبع emp ثم salary!",
+    rule: "**kwargs is a dict, so iterating directly over it prints the parameter NAMES (keys).",
+    source: "Spring 2023 Final — Q30"
+  },
+  {
+    id: "pf_5", lecture: "past_finals", type: "error", trick: true, repeated: true,
+    question: "What happens when keyword arguments are passed to a function accepting only *args?",
+    code: 'def display_person(*args):\n    for i in args:\n        print(i)\n\ndisplay_person(name="Emma", age="25")',
+    options: [
+      "TypeError (got an unexpected keyword argument 'name')",
+      "Prints Emma then 25",
+      "Prints name then age",
+      "Prints ('name', 'Emma')"
+    ],
+    answer: 0,
+    explanation: "*args بيستقبل Positional arguments فقط (بدون أسماء). لو بعتله keyword arguments زي name='Emma' بيرفع TypeError! (اللي بيستقبلهم هو **kwargs).",
+    rule: "*args accepts positional arguments ONLY; keyword arguments require **kwargs.",
+    source: "Spring 2023 Final — Q33"
+  },
+  {
+    id: "pf_6", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "Nested function calls! What is the output of print(f(f(f(5))))?",
+    code: "def f(x):\n    return x + x\n\nprint(f(f(f(5))))",
+    ltrOptions: true,
+    options: [
+      "5",
+      "10",
+      "20",
+      "40"
+    ],
+    answer: 3,
+    explanation: "بنحسب من جوه لبره: أولاً f(5) = 5 + 5 = 10، ثانياً f(10) = 10 + 10 = 20، ثالثاً f(20) = 20 + 20 = 40!",
+    rule: "Evaluate nested calls from innermost to outermost: f(5)=10 → f(10)=20 → f(20)=40.",
+    source: "Fall 2023 Final — Q39"
+  },
+  {
+    id: "pf_7", lecture: "past_finals", type: "concept", trick: true, repeated: true,
+    question: "Which of the following situations is considered Recursion?",
+    options: [
+      "Function A calls function B, then function B calls function A",
+      "Function A calls function B many times",
+      "Function A calls function B, then B calls function C",
+      "Function A and function B both call function C"
+    ],
+    answer: 0,
+    explanation: "دي اسمها Indirect / Mutual Recursion! لما دالة A تنادي B، و B ترجع تنادي A تاني، فكده A بتنادي نفسها بشكل غير مباشر.",
+    rule: "Recursion occurs when a function calls itself directly OR indirectly (A → B → A).",
+    source: "Fall 2023 Final — Q17"
+  },
+  {
+    id: "pf_8", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "BRUTAL Infinite Loop Trap from Fall 2023! What is the output?",
+    code: "x = 5; f = 1\nwhile x > 0:\n    f *= x; x += 1\nprint(f)",
+    options: [
+      "1",
+      "45",
+      "120",
+      "Nothing (infinite loop because x increases forever and stays > 0)"
+    ],
+    answer: 3,
+    explanation: "فخ رهيب في فاينل Fall 23 (قارنه بـ Q20)! هنا مكتوب x += 1 مش x -= 1! فـ x بتزيد 5, 6, 7, ... وعمرها ما هتبقى <= 0، فاللوب مش هيقف أبداً ومش هيوصل لـ print(f) فالناتج Nothing!",
+    rule: "Always check the update direction (+= vs -=) in a while loop!",
+    source: "Fall 2023 Final — Q68"
+  },
+  {
+    id: "pf_9", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "What is the output of this while loop with step -= 2?",
+    code: "x = 15\nwhile x >= 0:\n    if x % 5 == 0:\n        print(x, end=' ')\n    x -= 2",
+    ltrOptions: true,
+    options: [
+      "15 10 5 0",
+      "15 13 11 9 7 5 3 1",
+      "15 10 5",
+      "15 5"
+    ],
+    answer: 3,
+    explanation: "تريكة ذكية! x بتبدأ بـ 15 وتنقص 2 كل مرة: 15, 13, 11, 9, 7, 5, 3, 1 (كلها فردية! مفيش 10 ولا 0!). الأرقام اللي بتقبل القسمة على 5 منهم هما 15 و 5 فقط!",
+    rule: "Trace the actual values visited by the step (-= 2 skips 10 and 0!).",
+    source: "Spring 2023 Final — Q39"
+  },
+  {
+    id: "pf_10", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "What is the output of the following while loop?",
+    code: "x = 1\nwhile x < 20:\n    x *= 3\n    if x < 10:\n        print(x, end=' ')",
+    ltrOptions: true,
+    options: [
+      "3 9",
+      "1 3 9",
+      "3",
+      "3 6 9"
+    ],
+    answer: 0,
+    explanation: "x=1 → تضرب في 3 تبقى 3 (<10 فيطبع 3). اللفة التانية: 3*3 = 9 (<10 فيطبع 9). اللفة التالتة: 9*3 = 27 (مش <10 فميطبعهوش واللوب يقف). الناتج: 3 9.",
+    rule: "Trace x *= 3 BEFORE the if check: 1 → 3 → 9 → 27.",
+    source: "Spring 2023 Final — Q36"
+  },
+  {
+    id: "pf_11", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "What is the output of the following while loop summing even numbers < 10?",
+    code: "x = 0; s = 0\nwhile x < 10:\n    s += x; x += 2\nprint(s)",
+    ltrOptions: true,
+    options: [
+      "0",
+      "20",
+      "25",
+      "45"
+    ],
+    answer: 1,
+    explanation: "x بتاخد القيم 0, 2, 4, 6, 8 (لاحظ 10 غير داخلة لأن الشرط x < 10). المجموع = 0 + 2 + 4 + 6 + 8 = 20!",
+    rule: "Sum of 0 + 2 + 4 + 6 + 8 = 20 (10 is excluded by < 10).",
+    source: "Fall 2023 Final — Q65"
+  },
+  {
+    id: "pf_12", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "What is the output when the while condition is False from the very start?",
+    code: "x = 0; s = 0\nwhile x > 10:\n    s += x; x += 1\nprint(s)",
+    ltrOptions: true,
+    options: [
+      "0",
+      "20",
+      "25",
+      "45"
+    ],
+    answer: 0,
+    explanation: "الشرط x > 10 (يعني 0 > 10) غلط من أول لحظة، فجسم اللوب مش بيتنفذ ولا مرة وتفضل s = 0!",
+    rule: "If a while condition is initially False, the loop executes 0 times.",
+    source: "Fall 2023 Final — Q67"
+  },
+  {
+    id: "pf_13", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "What is the output of the following loop checking ((i + 1) % 2) == 0?",
+    code: 'for i in [8, 13, 22, 28, 33, 60]:\n    if ((i + 1) % 2) == 0:\n        print(i, end=" ")',
+    ltrOptions: true,
+    options: [
+      "13 22 28 33 60",
+      "8 22 28 60",
+      "13 33",
+      "8 60"
+    ],
+    answer: 2,
+    explanation: "امتى (i + 1) يكون زوجي؟ لما يكون i نفسه فردي! الأرقام الفردية في القائمة هي 13 و 33 فقط.",
+    rule: "(i + 1) % 2 == 0 is True if and only if i is ODD!",
+    source: "Fall 2023 Final — Q19"
+  },
+  {
+    id: "pf_14", lecture: "past_finals", type: "concept", trick: true, repeated: true,
+    question: "Repeated TWICE in Fall 2023! For a list x of length 8, x[-3] is equivalent to which positive index?",
+    options: [
+      "x[4]",
+      "x[5]",
+      "x[6]",
+      "x[7]"
+    ],
+    answer: 1,
+    explanation: "القاعدة السريعة: لأي قائمة طولها n، الفهرس السالب x[-k] يساوي x[n - k]! هنا الطول 8، إذن x[-3] == x[8 - 3] == x[5]! (ولو الطول 6، يبقى x[-3] == x[3]).",
+    rule: "Formula: x[-k] == x[len(x) - k]. For length 8: 8 - 3 = 5!",
+    source: "Fall 2023 Final — Q13 & Q72"
+  },
+  {
+    id: "pf_15", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "What is the output of sorted() with key = lambda k: len(k.lower())?",
+    code: "names = ['ali', 'Abdelrahman', 'sAfaa', 'Sara']\nnames = sorted(names, key=lambda k: len(k.lower()))\nprint(names)",
+    ltrOptions: true,
+    options: [
+      "['ali', 'Sara', 'sAfaa', 'Abdelrahman']",
+      "['Abdelrahman', 'ali', 'sAfaa', 'Sara']",
+      "['Abdelrahman', 'Sara', 'ali', 'sAfaa']",
+      "['abdelrahman', 'ali', 'safaa', 'sara']"
+    ],
+    answer: 0,
+    explanation: "تريكة خبيثة جداً! key هو len(k.lower()) يعني بيرتب حسب الطول (عدد الحروف) مش أبجدياً! وكمان .lower() جوه الـ key مش بتغير الكلمات الأصلية! الأطوال: ali(3), Sara(4), sAfaa(5), Abdelrahman(11).",
+    rule: "key=lambda k: len(...) sorts by LENGTH and never mutates the original strings!",
+    source: "Fall 2023 Final — Q40"
+  },
+  {
+    id: "pf_16", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "Does filter() sort the elements? What is the exact output?",
+    code: "numbers = [20, 130, 40, 70, 12, 77, 15]\nnumbers = list(filter(lambda value: value > 50, numbers))\nprint(numbers)",
+    ltrOptions: true,
+    options: [
+      "[70, 77, 130]",
+      "[20, 40, 12, 15]",
+      "[130, 70, 77]",
+      "[12, 15, 20, 40, 70, 77, 130]"
+    ],
+    answer: 2,
+    explanation: "دالة filter() بتحافظ على الترتيب الأصلي للعناصر ومش بترتبها! العناصر > 50 بترتيبها في القائمة هي: 130 ثم 70 ثم 77 → [130, 70, 77]!",
+    rule: "filter() preserves the original order of items; it does NOT sort them!",
+    source: "Fall 2023 Final — Q41"
+  },
+  {
+    id: "pf_17", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "Wrong elif order trap! If the user supplies 55, what does this buggy program print?",
+    code: 'percentage = 55\nif percentage < 50: print("Failed")\nelif percentage < 85: print("V. Good")\nelif percentage < 75: print("Good")\nelif percentage < 65: print("Passed")\nelse: print("Excellent")',
+    ltrOptions: true,
+    options: [
+      "Excellent",
+      "V. Good",
+      "Good",
+      "Passed"
+    ],
+    answer: 1,
+    explanation: "بسبب ترتيب الشروط الغلط: 55 < 50 (False)، وبعدها فوراً 55 < 85 (True!) فيطبع 'V. Good' ويخرج من الـ if-elif وميوصلش أبداً لـ < 75 أو < 65!",
+    rule: "In an if-elif chain, the FIRST True branch executes and all remaining branches are skipped.",
+    source: "Fall 2023 Final — Q63"
+  },
+  {
+    id: "pf_18", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "What is the output of this scientific notation format string?",
+    code: 'print("%0.3e" % (2 / 3))',
+    ltrOptions: true,
+    options: [
+      "0.667",
+      "0.667e-00",
+      "6.667e-01",
+      "0.6666666667"
+    ],
+    answer: 2,
+    explanation: "الـ %0.3e بيطبع الرقم بالصيغة العلمية (Scientific Notation) برقم واحد قبل العلامة و 3 أرقام بعدها: 0.6666... = 6.667 × 10⁻¹ = 6.667e-01!",
+    rule: "%0.3e formats a float in scientific notation with 3 decimal places (6.667e-01).",
+    source: "Fall 2023 Final — Q26"
+  },
+  {
+    id: "pf_19", lecture: "past_finals", type: "output", trick: false, repeated: true,
+    question: "What is the output of the following .format() expression?",
+    code: 'print("({2}+{0})/({0}*{1})".format(2, 3, 5))',
+    ltrOptions: true,
+    options: [
+      "(5+2)/(2*3)",
+      "(3+2)/(5*3)",
+      "(5+3)/(3*2)",
+      "(2+5)/(5*3)"
+    ],
+    answer: 0,
+    explanation: "index 0 = 2، index 1 = 3، index 2 = 5. نعوض في القالب: ({2}+{0})/({0}*{1}) تصبح (5+2)/(2*3).",
+    rule: "Map {0}→2, {1}→3, {2}→5 directly into the format string.",
+    source: "Fall 2023 Final — Q27"
+  },
+  {
+    id: "pf_20", lecture: "past_finals", type: "concept", trick: true, repeated: true,
+    question: 'Which statement correctly prints: Hello "World" (including the double quotes)?',
+    ltrOptions: true,
+    options: [
+      'print("Hello World")',
+      'print("Hello \'World\'")',
+      'print("Hello "World"")',
+      'print(\'Hello "World"\')'
+    ],
+    answer: 3,
+    explanation: 'عشان تطبع علامات تنصيص مزدوجة (" ") جوه نص بدون SyntaxError، حط النص كله بين علامات تنصيص مفردة (\' \'): print(\'Hello "World"\').',
+    rule: "Wrap a string in single quotes ' ' to safely print double quotes \" \" inside it.",
+    source: "Fall 2023 Final — Q55"
+  },
+  {
+    id: "pf_21", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "Boolean precedence & negative comparisons! What is the output?",
+    code: "x = 15; y = 12; z = -17\nprint(x < 15 and y > 13, not (y < x) or z > -20)",
+    ltrOptions: true,
+    options: [
+      "False False",
+      "False True",
+      "True False",
+      "True True"
+    ],
+    answer: 1,
+    explanation: "الأول: (15 < 15) False → مع and النتيجة False. التاني: (12 < 15) True فـ not(True) = False، لكن (-17 > -20) هي True! ومع or النتيجة True! إذن: False True.",
+    rule: "Remember on the negative number line: -17 > -20 is True (and -7 > -8 is True)!",
+    source: "Fall 2023 Final — Q49 & Q47"
+  },
+  {
+    id: "pf_22", lecture: "past_finals", type: "concept", trick: true, repeated: true,
+    question: "What is the exact difference between json.dump() and json.dumps()?",
+    options: [
+      "json.dump() writes a Python object as JSON directly to a FILE; json.dumps() returns a JSON STRING",
+      "json.dumps() writes to a file; json.dump() returns a string",
+      "json.dump() parses JSON; json.dumps() deletes JSON",
+      "There is no difference"
+    ],
+    answer: 0,
+    explanation: "سؤال اتكرر في فاينل Spring 23 و Fall 23! الحرف s في dumps و loads معناه String: json.dumps() بترجع String، بينما json.dump(obj, file) بتكتب مباشرة جوه ملف!",
+    rule: "dump/load → File | dumps/loads (s = string) → String!",
+    source: "Spring 2023 Final Q64, Q67 & Fall 2023 Final Q1, Q18"
+  },
+  {
+    id: "pf_23", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "What is the output of this reverse-indexing loop?",
+    code: "items = ['a', 'b', 'c', 'd']\nresult = []\nfor i in range(len(items) - 1, -1, -1):\n    result.append(items[i])\nprint(result)",
+    ltrOptions: true,
+    options: [
+      "['d', 'c', 'b', 'a']",
+      "['a', 'b', 'c', 'd']",
+      "['d', 'c', 'b']",
+      "['c', 'b', 'a']"
+    ],
+    answer: 0,
+    explanation: "range(3, -1, -1) بتولد الفهارس 3, 2, 1, 0 بالترتيب العكسي، فتضيف 'd', 'c', 'b', 'a' إلى result.",
+    rule: "range(len(L) - 1, -1, -1) iterates through all indexes in reverse from last to 0.",
+    source: "Spring 2023 Final — Q38"
+  },
+  {
+    id: "pf_24", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "What is the output of getPercentage(80, 90) below?",
+    code: "def getPercentage(degree, max_degree):\n    percentage = int(100 * degree / max_degree)\n    return percentage\n\np = getPercentage(80, 90)\nprint(p)",
+    ltrOptions: true,
+    options: [
+      "88.89",
+      "8090",
+      "88",
+      "88%"
+    ],
+    answer: 2,
+    explanation: "100 * 80 / 90 = 88.888... ثم دالة int(...) بتشيل الكسر تماماً (بدون تقريب!) فبتبقى 88!",
+    rule: "int(88.888) truncates the decimal part to 88 (it does NOT round to 89!).",
+    source: "Fall 2023 Final — Q28"
+  },
+  {
+    id: "pf_25", lecture: "past_finals", type: "error", trick: true, repeated: true,
+    question: "What happens when you call my_set.remove(2, 3) with two arguments?",
+    code: "my_set = {1, 2, 3, 4}\nmy_set.remove(2, 3)\nprint(my_set)",
+    options: [
+      "TypeError (remove() takes exactly one argument, 2 given)",
+      "{1, 4}",
+      "{1, 2, 3}",
+      "{1, 3, 4}"
+    ],
+    answer: 0,
+    explanation: "دالة remove() في الـ Set (أو الـ List) بتاخد عنصر واحد فقط! تمرير عنصرين (2, 3) بيرفع TypeError.",
+    rule: "remove() accepts ONLY 1 argument!",
+    source: "Spring 2023 Final — Q34"
+  },
+  {
+    id: "pf_26", lecture: "past_finals", type: "concept", trick: false, repeated: true,
+    question: "1 GB is exactly equivalent to how many KB?",
+    options: [
+      "1024 KB",
+      "1000 MB",
+      "1024 * 1024 KB",
+      "1024 TB"
+    ],
+    answer: 2,
+    explanation: "1 GB = 1024 MB، وكل 1 MB = 1024 KB، إذن 1 GB = 1024 * 1024 KB!",
+    rule: "1 GB = 1024 MB = 1024 * 1024 KB.",
+    source: "Fall 2023 Final — Q5"
+  },
+  {
+    id: "pf_27", lecture: "past_finals", type: "concept", trick: false, repeated: true,
+    question: "To import ONLY the minMax function defined in moremath.py, which statement is correct?",
+    ltrOptions: true,
+    options: [
+      "import minMax from moremath",
+      "from moremath import function minMax",
+      "from moremath import everything",
+      "from moremath import minMax"
+    ],
+    answer: 3,
+    explanation: "الصياغة الصحيحة في Python لاستيراد دالة معينة من ملف/موديول هي: from module_name import func_name.",
+    rule: "Correct import syntax: from module import name.",
+    source: "Fall 2023 Final — Q37"
+  },
+  {
+    id: "pf_28", lecture: "past_finals", type: "concept", trick: true, repeated: true,
+    question: "Which Python expression correctly evaluates the formula y = (3 + 4x) / 5?",
+    ltrOptions: true,
+    options: [
+      "y = 3 + 4 * x / 5",
+      "y = (3 + 4x) / 5",
+      "y = (3 + 4 * x) / 5",
+      "y = 3 + (4 * x / 5)"
+    ],
+    answer: 2,
+    explanation: "في بايثون مينفعش تكتب 4x بدون علامة الضرب * (لازم 4 * x)، ولازم تحط البسط كله بين أقواس (3 + 4 * x) قبل القسمة على 5!",
+    rule: "Always write explicit * for multiplication and parentheses around numerators.",
+    source: "Fall 2023 Final — Q50"
+  },
+  {
+    id: "pf_29", lecture: "past_finals", type: "output", trick: true, repeated: true,
+    question: "What is the output of the following elif chain when x = 7?",
+    code: "x = 7\nif x < 10 and x > 8: x = x * 2\nelif x < 10 or x > 8: x = x / 2\nelif x < 10 and x > 5: x = x - 2\nelse: x = x + 3\nprint(x)",
+    ltrOptions: true,
+    options: [
+      "14",
+      "3.5",
+      "5",
+      "10"
+    ],
+    answer: 1,
+    explanation: "الشرط الأول: (7<10 and 7>8) → False. الشرط التاني: (7<10 or 7>8) → True! فيتنفذ x = 7 / 2 = 3.5 ويقف وميدخلش في باقي الـ elif!",
+    rule: "With or, one True condition is enough; subsequent elif branches are skipped.",
+    source: "Fall 2023 Final — Q44"
+  },
+  {
+    id: "pf_30", lecture: "past_finals", type: "concept", trick: false, repeated: true,
+    question: 'Which command removes a folder named "data" in Windows Command Line (CMD)?',
+    ltrOptions: true,
+    options: [
+      "remove data",
+      "rmdir data",
+      "delete data",
+      "rmfolder data"
+    ],
+    answer: 1,
+    explanation: "في سطر أوامر ويندوز (وحتى في os.rmdir ببايثون) الأمر المستخدم لحذف مجلد هو rmdir data!",
+    rule: "rmdir removes a directory in both Windows CMD and Python's os.rmdir().",
+    source: "Fall 2023 Final — Q32"
   }
 ];
